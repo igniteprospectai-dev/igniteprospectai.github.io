@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Government Bid Monitoring for Small Contractors | IgniteProspect AI</title>
+<meta name="description" content="Federal, state, and municipal agencies post thousands of contracts every week. We find the ones you can win, draft the response, and hand it to you ready to sign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0D1826;
+    --steel:#16263C;
+    --panel:#1B2E48;
+    --rule:#2B4364;
+    --ember:#FF6B2C;
+    --amber:#FFB84D;
+    --paper:#E8EAED;
+    --mute:#8FA1BA;
+    --white:#FFFFFF;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ember);
+    font-weight:600;
+  }
+
+  h1,h2,h3{font-family:'Archivo',sans-serif;line-height:1.08;letter-spacing:-.02em}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,24,38,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav-in{
+    max-width:var(--maxw);margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{
+    font-family:'Archivo',sans-serif;font-weight:800;
+    font-size:16px;letter-spacing:-.01em;text-decoration:none;
+  }
+  .brand span{color:var(--ember)}
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid var(--ember);color:var(--ember);
+    padding:9px 16px;text-decoration:none;
+    transition:background .18s ease,color .18s ease;
+  }
+  .nav-cta:hover{background:var(--ember);color:var(--ink)}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:88px 0 64px}
+  .hero h1{
+    font-size:clamp(38px,6.2vw,66px);
+    font-weight:800;margin:18px 0 22px;max-width:16ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--ember)}
+  .lede{font-size:19px;color:var(--mute);max-width:56ch;margin-bottom:32px}
+  .lede strong{color:var(--paper);font-weight:500}
+
+  .btnrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-block;text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;
+    padding:15px 26px;transition:transform .15s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--ember);color:var(--ink)}
+  .btn-primary:hover{transform:translateY(-2px);background:#FF7F47}
+  .btn-ghost{color:var(--mute);border-bottom:1px solid var(--rule);padding:15px 4px}
+  .btn-ghost:hover{color:var(--paper)}
+
+  /* ---------- SIGNATURE: THE FEED ---------- */
+  .feed{
+    margin-top:56px;border:1px solid var(--rule);
+    background:linear-gradient(180deg,var(--steel),var(--ink));
+  }
+  .feed-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 18px;border-bottom:1px solid var(--rule);
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--mute);
+  }
+  .dot{
+    display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--ember);margin-right:9px;vertical-align:middle;
+  }
+  .feed-body{padding:8px}
+
+  .bid{
+    border:1px solid transparent;border-bottom:1px solid var(--rule);
+    padding:20px 14px;position:relative;
+    opacity:0;transform:translateY(12px);
+    animation:slide .55s ease forwards;
+  }
+  .bid:last-child{border-bottom:none}
+  .bid:nth-child(1){animation-delay:.15s}
+  .bid:nth-child(2){animation-delay:.35s}
+  .bid:nth-child(3){animation-delay:.55s}
+  @keyframes slide{to{opacity:1;transform:translateY(0)}}
+
+  .bid-top{
+    display:flex;flex-wrap:wrap;align-items:baseline;
+    justify-content:space-between;gap:10px;margin-bottom:9px;
+  }
+  .solnum{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    color:var(--mute);letter-spacing:.04em;
+  }
+  .match{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;
+    color:var(--amber);border:1px solid rgba(255,184,77,.35);
+    padding:3px 9px;letter-spacing:.06em;white-space:nowrap;
+  }
+  .bid-title{
+    font-family:'Archivo',sans-serif;font-weight:600;
+    font-size:19px;line-height:1.25;margin-bottom:11px;
+  }
+  .bid-meta{
+    display:flex;flex-wrap:wrap;gap:8px 22px;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--mute);
+  }
+  .bid-meta b{color:var(--paper);font-weight:500}
+
+  .clock{margin-top:14px}
+  .clock-label{
+    display:flex;justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    color:var(--mute);margin-bottom:6px;letter-spacing:.05em;
+  }
+  .clock-label .left{color:var(--ember);font-weight:600}
+  .bar{height:3px;background:var(--rule);position:relative;overflow:hidden}
+  .bar i{
+    position:absolute;left:0;top:0;bottom:0;display:block;
+    background:linear-gradient(90deg,var(--amber),var(--ember));
+  }
+
+  .feed-note{
+    padding:14px 18px;border-top:1px solid var(--rule);
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mute);
+    letter-spacing:.04em;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .band{padding:82px 0;border-top:1px solid var(--rule)}
+  .band h2{font-size:clamp(28px,4vw,42px);font-weight:700;margin:16px 0 0;max-width:22ch}
+  .band .intro{color:var(--mute);max-width:58ch;margin-top:18px}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px}
+  .col{background:var(--steel);padding:30px 26px}
+  .col h3{font-size:20px;font-weight:700;margin-bottom:12px}
+  .col p{color:var(--mute);font-size:16px}
+
+  /* ---------- TIMELINE ---------- */
+  .steps{margin-top:52px;border-top:1px solid var(--rule)}
+  .step{
+    display:grid;grid-template-columns:150px 1fr;gap:32px;
+    padding:28px 0;border-bottom:1px solid var(--rule);align-items:start;
+  }
+  .step-when{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--ember);
+    padding-top:4px;
+  }
+  .step h3{font-size:20px;font-weight:600;margin-bottom:8px}
+  .step p{color:var(--mute);font-size:16px;max-width:56ch}
+
+  /* ---------- PRICING ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px}
+  .plan{background:var(--steel);padding:32px 26px;display:flex;flex-direction:column}
+  .plan.feature{background:var(--panel);outline:1px solid var(--ember);outline-offset:-1px}
+  .plan-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--mute);margin-bottom:16px;
+  }
+  .plan.feature .plan-tag{color:var(--ember)}
+  .price{font-family:'Archivo',sans-serif;font-size:40px;font-weight:800;letter-spacing:-.03em}
+  .price small{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0}
+  .plan ul{list-style:none;margin:22px 0 26px;flex:1}
+  .plan li{
+    font-size:15.5px;color:var(--mute);padding:9px 0 9px 20px;
+    position:relative;border-bottom:1px solid rgba(43,67,100,.5);
+  }
+  .plan li:before{
+    content:"—";position:absolute;left:0;color:var(--ember);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+  }
+  .plan .btn{text-align:center}
+  .plan-alt{
+    border:1px solid var(--rule);color:var(--paper);
+    display:block;text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;padding:15px 20px;text-align:center;
+    transition:border-color .18s ease;
+  }
+  .plan-alt:hover{border-color:var(--ember)}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin-top:48px;border-top:1px solid var(--rule)}
+  .qa{padding:26px 0;border-bottom:1px solid var(--rule)}
+  .qa h3{font-size:18px;font-weight:600;margin-bottom:9px}
+  .qa p{color:var(--mute);font-size:16px;max-width:64ch}
+
+  /* ---------- CLOSER ---------- */
+  .closer{padding:92px 0;border-top:1px solid var(--rule);text-align:center}
+  .closer h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:16px auto 20px;max-width:18ch}
+  .closer p{color:var(--mute);max-width:52ch;margin:0 auto 34px;font-size:18px}
+  .closer .btnrow{justify-content:center}
+  .mailnote{
+    margin-top:26px;font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--mute);
+  }
+  .mailnote a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(255,184,77,.4)}
+
+  footer{
+    border-top:1px solid var(--rule);padding:30px 0;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mute);
+  }
+  .foot-in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  .foot-in a{text-decoration:none}
+  .foot-in a:hover{color:var(--paper)}
+
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+  @media (max-width:860px){
+    .cols,.plans{grid-template-columns:1fr}
+    .step{grid-template-columns:1fr;gap:10px}
+    .hero{padding:60px 0 48px}
+    .band{padding:62px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .bid{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">IGNITEPROSPECT<span> AI</span></a>
+    <a class="nav-cta" href="#audit">Free bid audit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Government contract sourcing · small firms</p>
+    <h1>The contracts you'd win are already <em>posted</em>. You never see them.</h1>
+    <p class="lede">Federal, state, and municipal agencies publish thousands of new solicitations every week. We monitor them against your codes, throw out the ones you'd lose, and draft the response. <strong>You review, price it, and sign.</strong></p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="#audit">See your open bids</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+
+    <section class="feed" aria-label="Sample morning brief">
+      <div class="feed-head">
+        <span><span class="dot"></span>Sample morning brief</span>
+        <span>Tue · 6:00 AM</span>
+      </div>
+      <div class="feed-body">
+
+        <article class="bid">
+          <div class="bid-top">
+            <span class="solnum">W912DQ-26-R-0042</span>
+            <span class="match">97% match</span>
+          </div>
+          <h3 class="bid-title">Roof replacement — Building 40, Fort Riley</h3>
+          <div class="bid-meta">
+            <span>NAICS <b>238160</b></span>
+            <span>Set-aside <b>SDVOSB</b></span>
+            <span>Value <b>$340K–$610K</b></span>
+          </div>
+          <div class="clock">
+            <div class="clock-label"><span class="left">11 days left</span><span>Closes Sep 01</span></div>
+            <div class="bar"><i style="width:42%"></i></div>
+          </div>
+        </article>
+
+        <article class="bid">
+          <div class="bid-top">
+            <span class="solnum">GS-07F-DEPT-26-0119</span>
+            <span class="match">91% match</span>
+          </div>
+          <h3 class="bid-title">HVAC preventive maintenance — 3-year IDIQ</h3>
+          <div class="bid-meta">
+            <span>NAICS <b>238220</b></span>
+            <span>Set-aside <b>Small business</b></span>
+            <span>Value <b>$1.2M ceiling</b></span>
+          </div>
+          <div class="clock">
+            <div class="clock-label"><span class="left">18 days left</span><span>Closes Sep 08</span></div>
+            <div class="bar"><i style="width:26%"></i></div>
+          </div>
+        </article>
+
+        <article class="bid">
+          <div class="bid-top">
+            <span class="solnum">CITY-PW-2026-0087</span>
+            <span class="match">88% match</span>
+          </div>
+          <h3 class="bid-title">Parking structure concrete repair — Public Works</h3>
+          <div class="bid-meta">
+            <span>NAICS <b>238110</b></span>
+            <span>Bond <b>Required</b></span>
+            <span>Value <b>$180K–$250K</b></span>
+          </div>
+          <div class="clock">
+            <div class="clock-label"><span class="left">6 days left</span><span>Closes Aug 27</span></div>
+            <div class="bar"><i style="width:71%"></i></div>
+          </div>
+        </article>
+
+      </div>
+      <p class="feed-note">Illustrative example. Your brief is built from your own codes, location, and bonding capacity.</p>
+    </section>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Why small firms sit it out</p>
+    <h2>It isn't that you can't win. It's that nobody has time to look.</h2>
+    <div class="cols">
+      <div class="col">
+        <h3>The hunting is a job</h3>
+        <p>SAM.gov, the state portal, and every county site post separately. Checking all of them properly is a part-time role you can't justify hiring for.</p>
+      </div>
+      <div class="col">
+        <h3>The window closes fast</h3>
+        <p>By the time a good fit surfaces, there are nine days left and forty pages of forms. So it gets skipped — every time.</p>
+      </div>
+      <div class="col">
+        <h3>One award changes the year</h3>
+        <p>A single $250K contract beats a quarter of chasing private work, and agencies pay on schedule. Most small firms never submit once.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it runs</p>
+    <h2>Built around deadlines, because that's what this world runs on.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-when">Week one</div>
+        <div>
+          <h3>We map what you can actually bid</h3>
+          <p>Your NAICS codes, service radius, bonding capacity, past performance, and set-aside status — SDVOSB, WOSB, 8(a), HUBZone. If you're not registered in SAM.gov yet, we walk you through it. Registration is free.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-when">Every morning</div>
+        <div>
+          <h3>One short brief, only real fits</h3>
+          <p>Not a dump of every listing. Solicitations you're qualified to win, with the deadline, the value range, and the reason it matched. Reading it takes two minutes.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-when">You decide</div>
+        <div>
+          <h3>Reply "go" on anything worth chasing</h3>
+          <p>No portals to log into, no software to learn. You reply to an email. Everything after that is on us.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-when">5 days out</div>
+        <div>
+          <h3>The response arrives drafted</h3>
+          <p>Technical narrative written, forms completed, compliance matrix checked against the solicitation, pricing sheet laid out and waiting for your numbers.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-when">Before close</div>
+        <div>
+          <h3>You price it and submit</h3>
+          <p>You set every number — we never do. You submit under your own name and registration. The contract, the relationship, and the past performance record are yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Flat monthly. No percentage of your awards, ever.</h2>
+    <p class="intro">Federal rules restrict contingent-fee arrangements on government contracts. Anyone offering you a cut-of-the-award deal on federal work is putting your eligibility at risk.</p>
+
+    <div class="plans">
+      <div class="plan">
+        <p class="plan-tag">Watch</p>
+        <p class="price">$1,000<small> /mo</small></p>
+        <ul>
+          <li>Daily monitoring, federal + your state</li>
+          <li>Up to 2 NAICS codes</li>
+          <li>Matched morning brief</li>
+          <li>Deadline tracking</li>
+          <li>Drafting available per bid</li>
+        </ul>
+        <a class="plan-alt" href="#audit">Start here</a>
+      </div>
+
+      <div class="plan feature">
+        <p class="plan-tag">Bid · most firms</p>
+        <p class="price">$2,000<small> /mo</small></p>
+        <ul>
+          <li>Everything in Watch</li>
+          <li>Unlimited NAICS codes</li>
+          <li>3 fully drafted responses monthly</li>
+          <li>Compliance matrix per bid</li>
+          <li>Capability statement built for you</li>
+        </ul>
+        <a class="btn btn-primary" href="#audit">Get a bid audit</a>
+      </div>
+
+      <div class="plan">
+        <p class="plan-tag">Pursue</p>
+        <p class="price">$3,500<small> /mo</small></p>
+        <ul>
+          <li>Everything in Bid</li>
+          <li>Unlimited drafted responses</li>
+          <li>Municipal + county portals added</li>
+          <li>Past-performance library maintained</li>
+          <li>Debrief requests after losses</li>
+        </ul>
+        <a class="plan-alt" href="#audit">Talk it through</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Straight answers</p>
+    <h2>The questions owners ask first.</h2>
+    <div class="faq">
+      <div class="qa">
+        <h3>I've never won a government contract. Is this too early for me?</h3>
+        <p>No — that describes most firms we work with. If you've done the work commercially, you can do it for an agency. The first month is about getting registered and positioned correctly, not bidding blind.</p>
+      </div>
+      <div class="qa">
+        <h3>Do I have to be registered in SAM.gov?</h3>
+        <p>Yes, and it's free. Never pay a third party to register you. If you're not set up, we walk you through it in week one at no extra cost.</p>
+      </div>
+      <div class="qa">
+        <h3>Who decides the pricing on a bid?</h3>
+        <p>You do, always. We build the response around your numbers. We don't know your margins and won't guess at them.</p>
+      </div>
+      <div class="qa">
+        <h3>What if nothing worth bidding shows up one month?</h3>
+        <p>Then you don't bid. The brief still costs you two minutes to read, and you'll know for certain you didn't miss anything.</p>
+      </div>
+      <div class="qa">
+        <h3>Are you guaranteeing I'll win contracts?</h3>
+        <p>No. Nobody can guarantee an award, and you should walk away from anyone who does. What we guarantee is that every relevant solicitation reaches you, and that you never lose one to a missed deadline or an incomplete package.</p>
+      </div>
+      <div class="qa">
+        <h3>How much of my time does this take?</h3>
+        <p>Two minutes a morning to read the brief. Thirty to sixty minutes on a bid you choose to pursue, mostly spent pricing it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closer" id="audit">
+  <div class="wrap">
+    <p class="eyebrow">Free bid audit</p>
+    <h2>Find out what you already qualify for.</h2>
+    <p>Tell us what your company does — or just send your NAICS code. We'll come back with the open solicitations you're eligible for right now, with deadlines and value ranges. No call required, no obligation.</p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="mailto:igniteprospectai@gmail.com?subject=Free%20bid%20audit&body=Company%3A%0AWhat%20we%20do%3A%0AState%2Fservice%20area%3A%0ANAICS%20code%20(if%20known)%3A%0ARegistered%20in%20SAM.gov%3F%3A%0A">Request the audit</a>
+    </div>
+    <p class="mailnote">or email <a href="mailto:igniteprospectai@gmail.com">igniteprospectai@gmail.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>IgniteProspect AI — We ignite your pipeline.</span>
+    <a href="mailto:igniteprospectai@gmail.com">igniteprospectai@gmail.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
